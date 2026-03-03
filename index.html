@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flo Kitchen | Future of Cireng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --red: #ff003c;
+            --blue: #00f2ff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--black);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Header */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a0000 0%, #0a0a0a 100%);
+            border-bottom: 2px solid var(--blue);
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            color: var(--blue);
+            text-shadow: 0 0 15px var(--blue);
+            text-transform: uppercase;
+        }
+
+        .hero-sub {
+            color: var(--red);
+            letter-spacing: 5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Katalog */
+        .section-title {
+            text-align: center;
+            padding: 60px 0 20px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--blue);
+            letter-spacing: 3px;
+        }
+
+        .katalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--blue);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.4s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 0 25px var(--blue);
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .card h3 { color: var(--red); font-size: 1.8rem; margin-bottom: 10px; }
+
+        /* Buttons */
+        .btn-order {
+            display: block;
+            width: fit-content;
+            margin: 40px auto;
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--blue);
+            border: 2px solid var(--blue);
+            font-family: 'Orbitron', sans-serif;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-order:hover {
+            background: var(--blue);
+            color: var(--black);
+            box-shadow: 0 0 30px var(--blue);
+        }
+
+        /* Floating WA */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .wa-float:hover { transform: scale(1.1); }
+
+        /* Info Section */
+        .info-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        details {
+            background: var(--glass);
+            margin-bottom: 15px;
+            padding: 15px;
+            border-left: 3px solid var(--red);
+            border-radius: 4px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--blue);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        details p {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        footer {
+            background: #000;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid var(--red);
+        }
+
+        .footer-text { color: var(--blue); margin: 5px 0; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/6281292615162" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <div class="reveal">
+            <p class="hero-sub">EST. 2024</p>
+            <h1>FLO KITCHEN</h1>
+            <p style="letter-spacing: 2px;">PREMIUM CIRENG • CHEESE • CHILI OIL</p>
+            <a href="#katalog" class="btn-order">ACCESS CATALOG</a>
+        </div>
+    </header>
+
+    <div id="katalog" class="section-title">
+        <h2>PRODUCT VARIANTS</h2>
+    </div>
+
+    <div class="katalog">
+        <div class="card">
+            <img src="https://lh3.googleusercontent.com/d/1gZMG04QCiiWQFlTc1LKc-EFG2FFWF3aP" alt="Ayam Suir">
+            <h3>AYAM SUIR</h3>
+            <p>Isian ayam pilihan dengan tekstur kenyal dan kuah keju lumer.</p>
+        </div>
+        <div class="card">
+            <img src="https://lh3.googleusercontent.com/d/1zwbXksKH-PNJ2KFGHH3FmaVBAM52Dbp1" alt="Sosis">
+            <h3>SOSIS</h3>
+            <p>Potongan sosis sapi gurih dalam rendaman keju creamy & chili oil.</p>
+        </div>
+        <div class="card">
+            <img src="https://lh3.googleusercontent.com/d/1QCVxRniK1FkiNhqJsDdy-L5kvC_-7KIh" alt="Telur">
+            <h3>TELUR</h3>
+            <p>Perpaduan telur lembut yang menyatu dengan saus keju futuristik.</p>
+        </div>
+    </div>
+
+    <a href="https://payment-gateway-link.com" class="btn-order">SECURE CHECKOUT [PAYMENT GATEWAY]</a>
+
+    <div class="info-container">
+        <h2 class="section-title" style="font-size: 1.2rem;">SYSTEM PROTOCOLS</h2>
+        
+        <details>
+            <summary>FAQ</summary>
+            <p>
+                <b>Q: Bagaimana cara penyajian?</b><br>
+                A: Goreng cireng dengan api sedang, hangatkan saus keju, tuang dan tambahkan chili oil sesuai selera.<br><br>
+                <b>Q: Tahan berapa lama?</b><br>
+                A: Suhu ruang 3 hari, Freezer hingga 14 hari.
+            </p>
+        </details>
+
+        <details>
+            <summary>TERMS & CONDITIONS</summary>
+            <p>
+                1. Pemesanan melalui website akan diproses secara otomatis setelah pembayaran terverifikasi.<br>
+                2. Pengiriman dilakukan dari Caringin, Bogor setiap pukul 14:00 WIB.<br>
+                3. Kesalahan input alamat oleh pembeli sepenuhnya tanggung jawab pelanggan.<br>
+                4. Kami menjamin produk yang dikirim dalam kondisi segar (freshly made).
+            </p>
+        </details>
+
+        <details>
+            <summary>REFUND POLICY</summary>
+            <p>
+                Refund atau kirim ulang produk hanya berlaku jika:<br>
+                - Produk basi/rusak saat sampai (dalam hari yang sama).<br>
+                - Wajib menyertakan Video Unboxing tanpa jeda/edit.<br>
+                - Menghubungi admin dalam 1x24 jam setelah paket diterima.
+            </p>
+        </details>
+    </div>
+
+    <footer>
+        <p class="footer-text">FLO KITCHEN HEADQUARTERS</p>
+        <p class="footer-text">Kp. Ciletuh, Desa Ciderum, Kec. Caringin, Kab. Bogor</p>
+        <p class="footer-text" style="font-weight: bold; color: var(--red);">SECURED SIGNAL: 081292615162</p>
+        <p style="margin-top: 30px; opacity: 0.3; font-size: 0.7rem;">&copy; 2026 FLO KITCHEN. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+</html>
